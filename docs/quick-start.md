@@ -4,9 +4,9 @@
 
 ## 获取安装包
 
-在 [GitHub Releases](https://github.com/yuanimperialhal/Embed_WM_deploy/releases) 查看已发布的版本。当前若尚无 Release，可按 [发布指南](github-release.md#2-本地验证) 从源码生成 DEB。不要把 GitHub 的 Source code ZIP 当作安装包。
+直接下载 [最新版 DEB](https://github.com/yuanimperialhal/Embed_WM_deploy/releases/latest/download/cosmos-camera_latest_arm64.deb) 和 [SHA256 校验文件](https://github.com/yuanimperialhal/Embed_WM_deploy/releases/latest/download/cosmos-camera_latest_arm64.deb.sha256)，或在 [GitHub Releases](https://github.com/yuanimperialhal/Embed_WM_deploy/releases) 选择指定版本。安装应用不需要克隆仓库或编译源码。
 
-有正式 Release 后，下载 `cosmos-camera_latest_arm64.deb` 和对应的 `.deb.sha256`。在两份文件所在目录执行：
+在两份文件所在目录执行：
 
 ```bash
 sha256sum -c cosmos-camera_latest_arm64.deb.sha256
@@ -22,6 +22,8 @@ sudo gdebi ./cosmos-camera_latest_arm64.deb
 ```
 
 APT 与 GDebi 两种方式任选一种。系统包管理器负责 Python、Qt、OpenCV、字体、Docker 和 NVIDIA Container Toolkit 等依赖。软件源须与当前 JetPack 匹配；缺少 NVIDIA Container Toolkit 软件源时，参考 [NVIDIA 官方安装说明](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)。
+
+需要自动下载、校验、安装时，可直接复制 [首页的一次执行命令](../README.md#quick-start)。命令固定到同一个版本，避免下载期间最新版更新造成安装包与校验文件不匹配。
 
 ## 首次准备
 

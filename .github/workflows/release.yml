@@ -2,16 +2,27 @@ name: Publish DEB release
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing version tag, e.g. v0.2.0'
+        required: true
+        type: string
 permissions:
   contents: write
 concurrency:
-  group: release-${{ github.ref }}
+  group: release-${{ inputs.tag || github.ref_name }}
   cancel-in-progress: false
 jobs:
   release:
     runs-on: ubuntu-22.04
+    env:
+      RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+      GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
       - name: Install test dependencies
         run: sudo apt-get update && sudo apt-get install -y python3-pyqt5 python3-opencv python3-pil libqt5svg5 desktop-file-utils
       - name: Unit and first-run UI tests
@@ -20,15 +31,30 @@ jobs:
         run: /usr/bin/python3 -B -m unittest discover -s tests -v
       - name: Build release and validate tag
         env:
-          RELEASE_TAG: ${{ github.ref_name }}
           RELEASE_REPOSITORY: ${{ github.repository }}
         run: /usr/bin/python3 -B packaging/release_artifacts.py --tag "$RELEASE_TAG" --repository "$RELEASE_REPOSITORY"
-      - name: Create release and upload verified assets
+      - name: Upload and verify draft assets before publishing
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ github.ref_name }}
-          GH_REPO: ${{ github.repository }}
         run: |
-          gh release create "$RELEASE_TAG" --verify-tag --title "Cosmos 相机助手 $RELEASE_TAG" --notes-file docs/release-notes.md --draft
-          gh release upload "$RELEASE_TAG" dist/*.deb dist/*.deb.sha256 dist/*.release.json
+          if gh release view "$RELEASE_TAG" --json isDraft > release-state.json; then
+            python3 -c 'import json; assert json.load(open("release-state.json"))["isDraft"], "Release already published; do not replace its assets. Publish a new version instead."'
+          else
+            gh release create "$RELEASE_TAG" --verify-tag --title "Cosmos 相机助手 $RELEASE_TAG" --notes-file docs/release-notes.md --draft
+          fi
+          gh release upload "$RELEASE_TAG" dist/*.deb dist/*.deb.sha256 dist/*.release.json --clobber
+          gh release download "$RELEASE_TAG" --dir downloaded
+          (cd downloaded && sha256sum -c ./*.deb.sha256)
+          for asset in dist/*.deb dist/*.deb.sha256 dist/*.release.json; do
+            cmp "$asset" "downloaded/$(basename "$asset")"
+          done
           gh release edit "$RELEASE_TAG" --draft=false --latest
+      - name: Verify public latest download links
+        run: |
+          mkdir public-download
+          cd public-download
+          base="https://github.com/$GH_REPO/releases/latest/download"
+          curl -fL --retry 5 --retry-all-errors --retry-delay 2 -O "$base/cosmos-camera_latest_arm64.deb"
+          curl -fL --retry 5 --retry-all-errors --retry-delay 2 -O "$base/cosmos-camera_latest_arm64.deb.sha256"
+          sha256sum -c cosmos-camera_latest_arm64.deb.sha256
+          cmp cosmos-camera_latest_arm64.deb ../dist/cosmos-camera_latest_arm64.deb

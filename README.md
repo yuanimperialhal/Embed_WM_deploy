@@ -68,9 +68,7 @@
 ### 1 · 安装应用
 
 <!-- release-links:start -->
-**[查看发布与安装包](https://github.com/yuanimperialhal/Embed_WM_deploy/releases)** · [从源码构建 DEB](docs/github-release.md#2-本地验证)
-
-当前尚未发布正式 Release。首次发布后可使用 [最新版 DEB 直链](https://github.com/yuanimperialhal/Embed_WM_deploy/releases/latest/download/cosmos-camera_latest_arm64.deb) 和 [SHA256 校验文件](https://github.com/yuanimperialhal/Embed_WM_deploy/releases/latest/download/cosmos-camera_latest_arm64.deb.sha256)。
+**[下载最新版 DEB（Jetson arm64）](https://github.com/yuanimperialhal/Embed_WM_deploy/releases/latest/download/cosmos-camera_latest_arm64.deb)** · [SHA256 校验文件](https://github.com/yuanimperialhal/Embed_WM_deploy/releases/latest/download/cosmos-camera_latest_arm64.deb.sha256) · [全部版本与更新说明](https://github.com/yuanimperialhal/Embed_WM_deploy/releases)
 <!-- release-links:end -->
 
 拿到安装包后，无需解压，在文件所在目录执行：
@@ -80,6 +78,25 @@ sudo apt install ./cosmos-camera_latest_arm64.deb
 ```
 
 也支持双击 DEB 使用图形安装器，或通过 `sudo gdebi ./cosmos-camera_latest_arm64.deb` 安装。
+
+也可以在 Jetson 终端一次复制执行下面的命令，自动下载 **v0.2.0**、校验并安装（任一步失败即停止）：
+
+```bash
+(
+  set -eu
+  work_dir=$(mktemp -d)
+  trap 'rm -rf "$work_dir"' EXIT
+  cd "$work_dir"
+  base=https://github.com/yuanimperialhal/Embed_WM_deploy/releases/download/v0.2.0
+  curl -fL --retry 3 -O "$base/cosmos-camera_0.2.0-1_arm64.deb"
+  curl -fL --retry 3 -O "$base/cosmos-camera_0.2.0-1_arm64.deb.sha256"
+  sha256sum -c cosmos-camera_0.2.0-1_arm64.deb.sha256
+  sudo apt-get update
+  sudo apt-get install -y ./cosmos-camera_0.2.0-1_arm64.deb
+)
+```
+
+安装后从应用菜单打开 **Cosmos 相机助手**。DEB 包含应用和首次准备向导；模型与推理镜像由向导联网获取，JetPack 和驱动需预先安装。
 
 ### 2 · 完成首次准备
 

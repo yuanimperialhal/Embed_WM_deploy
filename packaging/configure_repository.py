@@ -37,7 +37,6 @@ def configure(repository, root=ROOT, maintainer=None):
              f'**[下载最新版 DEB（Jetson arm64）]({url}/releases/latest/download/cosmos-camera_latest_arm64.deb)**'
              f' · [SHA256 校验文件]({url}/releases/latest/download/cosmos-camera_latest_arm64.deb.sha256)'
              f' · [全部版本与更新说明]({url}/releases)\n\n'
-             '下载链接在首次 GitHub Release 成功发布后生效。\n'
              f'{END}')
     source = source[:source.index(START)] + links + source[source.index(END)+len(END):]
     path.write_text(json.dumps(config, ensure_ascii=False, indent=2)+'\n')
