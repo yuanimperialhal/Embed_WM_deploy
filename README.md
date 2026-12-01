@@ -8,7 +8,7 @@
 <p align="center">面向 NVIDIA Jetson 的 Cosmos 视觉推理桌面应用<br>从一份 DEB 安装包，到可交互的本地场景分析。</p>
 
 <p align="center">
-  <a href="docs/release-notes.md"><img src="https://img.shields.io/badge/version-0.2.0-E5E7EB?style=flat-square&amp;labelColor=18252B" alt="Version 0.2.0"></a>
+  <a href="docs/release-notes.md"><img src="https://img.shields.io/badge/version-0.2.1-E5E7EB?style=flat-square&amp;labelColor=18252B" alt="Version 0.2.1"></a>
   <img src="https://img.shields.io/badge/NVIDIA-Jetson_Orin-93E5AB?style=flat-square&amp;labelColor=18252B" alt="NVIDIA Jetson Orin">
   <img src="https://img.shields.io/badge/Cosmos-Reason2_2B-A8C9FF?style=flat-square&amp;labelColor=18252B" alt="Cosmos Reason2 2B">
   <img src="https://img.shields.io/badge/Linux-arm64-E5E7EB?style=flat-square&amp;labelColor=18252B" alt="Linux arm64">
@@ -79,7 +79,7 @@ sudo apt install ./cosmos-camera_latest_arm64.deb
 
 也支持双击 DEB 使用图形安装器，或通过 `sudo gdebi ./cosmos-camera_latest_arm64.deb` 安装。
 
-也可以在 Jetson 终端一次复制执行下面的命令，自动下载 **v0.2.0**、校验并安装（任一步失败即停止）：
+也可以在 Jetson 终端一次复制执行下面的命令，自动下载 **v0.2.1**、校验并安装（任一步失败即停止）：
 
 ```bash
 (
@@ -87,12 +87,12 @@ sudo apt install ./cosmos-camera_latest_arm64.deb
   work_dir=$(mktemp -d)
   trap 'rm -rf "$work_dir"' EXIT
   cd "$work_dir"
-  base=https://github.com/yuanimperialhal/Embed_WM_deploy/releases/download/v0.2.0
-  curl -fL --retry 3 -O "$base/cosmos-camera_0.2.0-1_arm64.deb"
-  curl -fL --retry 3 -O "$base/cosmos-camera_0.2.0-1_arm64.deb.sha256"
-  sha256sum -c cosmos-camera_0.2.0-1_arm64.deb.sha256
+  base=https://github.com/yuanimperialhal/Embed_WM_deploy/releases/download/v0.2.1
+  curl -fL --retry 3 -O "$base/cosmos-camera_0.2.1-1_arm64.deb"
+  curl -fL --retry 3 -O "$base/cosmos-camera_0.2.1-1_arm64.deb.sha256"
+  sha256sum -c cosmos-camera_0.2.1-1_arm64.deb.sha256
   sudo apt-get update
-  sudo apt-get install -y ./cosmos-camera_0.2.0-1_arm64.deb
+  sudo apt-get install -y ./cosmos-camera_0.2.1-1_arm64.deb
 )
 ```
 
@@ -160,7 +160,7 @@ flowchart LR
 
 ```bash
 python3 packaging/build_deb.py
-python3 tests/package_smoke.py dist/cosmos-camera_0.2.0-1_arm64.deb
+python3 tests/package_smoke.py dist/cosmos-camera_0.2.1-1_arm64.deb
 ```
 
 ```text
@@ -177,7 +177,7 @@ Embed_WM_deploy/
 
 </details>
 
-**交付状态**：当前版本 `0.2.0`，软件层自动测试与包结构检查已通过。另一台干净 Jetson 上的完整安装、授权下载、真实推理与升级卸载，仍需按发布指南完成验收。项目源代码许可证待维护者补充，模型及第三方组件遵循各自条款。
+**交付状态**：当前版本 `0.2.1`，修复了快速清理时窗口无法退出的问题；45 项自动测试、包结构及隔离安装/升级/卸载检查已通过，详见 [发布复查记录](docs/verification-0.2.1.md)。另一台干净 Jetson 上的完整首次部署和实拍推理仍需验收。项目源代码许可证待维护者补充，模型及第三方组件遵循各自条款。
 
 ---
 

@@ -4,7 +4,7 @@
 
 源码仓库包含界面、模型服务管理、首次准备向导、打包脚本、文档和测试。Release 附件包含：
 
-- `cosmos-camera_0.2.0-1_arm64.deb`：指定版本安装包。
+- `cosmos-camera_0.2.1-1_arm64.deb`：指定版本安装包。
 - `cosmos-camera_latest_arm64.deb`：内容相同的固定文件名，供 README 最新版直链使用。
 - 对应的 `.deb.sha256` 和版本化 `.release.json`。
 
@@ -46,7 +46,7 @@ python3 packaging/release_artifacts.py
 ```bash
 git init
 git add .
-git commit -m 'Prepare Cosmos Camera 0.2.0 release'
+git commit -m 'Prepare Cosmos Camera 0.2.1 release'
 git branch -M main
 git remote add origin https://github.com/OWNER/REPO.git
 git push -u origin main
@@ -55,8 +55,8 @@ git push -u origin main
 如果已有 Git 仓库和远端，使用已有配置，无需重复 `git init` 或 `git remote add`。检查 GitHub Actions 的 Build and verify 通过，然后发布：
 
 ```bash
-git tag -a v0.2.0 -m 'Cosmos Camera 0.2.0'
-git push origin v0.2.0
+git tag -a v0.2.1 -m 'Cosmos Camera 0.2.1'
+git push origin v0.2.1
 ```
 
 `release.yml` 会检查 tag 与 `VERSION` 一致，并检查配置的仓库与实际仓库一致。测试和 DEB 检查通过后，创建草稿 Release、上传附件，再公开发布；没有附件的草稿不会成为下载入口。流程只使用 GitHub 自动提供的 `GITHUB_TOKEN`，不需要把个人 Token 写入仓库。

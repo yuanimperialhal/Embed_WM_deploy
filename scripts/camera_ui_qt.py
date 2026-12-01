@@ -960,4 +960,7 @@ class CameraApp(QWidget):
                 self.log.close()
                 self.cleaned = True
                 self.close()
-        wait_close()
+        # Finish the original (ignored) close event before trying to close again.
+        # Without a camera or owned model, cleanup can complete immediately;
+        # Qt discards a recursive close() inside the same closeEvent.
+        QTimer.singleShot(0, wait_close)
