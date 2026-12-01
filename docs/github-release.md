@@ -5,10 +5,12 @@
 源码仓库包含界面、模型服务管理、首次准备向导、打包脚本、文档和测试。Release 附件包含：
 
 - `cosmos-camera_0.2.1-1_arm64.deb`：指定版本安装包。
-- `cosmos-camera_latest_arm64.deb`：内容相同的固定文件名，供 README 最新版直链使用。
+- `cosmos-camera_latest_arm64.deb`：内容相同的固定文件名，保持安装命令和历史入口兼容。
 - 对应的 `.deb.sha256` 和版本化 `.release.json`。
 
 固定文件名必须由每次 Release 都上传。GitHub 支持 `https://github.com/OWNER/REPO/releases/latest/download/文件名`，详见 [官方说明](https://docs.github.com/en/repositories/releasing-projects-on-github/linking-to-releases)。
+
+`latest` 重定向可能被浏览器或网络代理缓存，发布后短时间内仍指向旧版。README 下载区按 `VERSION` 固定到 `releases/download/v版本号/`，安装包和校验文件来自同一个版本。更新版本后运行 `packaging/configure_repository.py` 刷新该区域。
 
 模型、容器、旧离线包、缓存、日志和拍摄图片不进入公开构建。模型需要用户自行获得原作者访问授权。
 

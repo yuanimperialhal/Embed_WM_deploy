@@ -68,7 +68,8 @@
 ### 1 · 安装应用
 
 <!-- release-links:start -->
-**[下载最新版 DEB（Jetson arm64）](https://github.com/yuanimperialhal/Embed_WM_deploy/releases/latest/download/cosmos-camera_latest_arm64.deb)** · [SHA256 校验文件](https://github.com/yuanimperialhal/Embed_WM_deploy/releases/latest/download/cosmos-camera_latest_arm64.deb.sha256) · [全部版本与更新说明](https://github.com/yuanimperialhal/Embed_WM_deploy/releases)
+**[下载 v0.2.1 DEB（Jetson arm64）](https://github.com/yuanimperialhal/Embed_WM_deploy/releases/download/v0.2.1/cosmos-camera_latest_arm64.deb)** · [SHA256 校验文件](https://github.com/yuanimperialhal/Embed_WM_deploy/releases/download/v0.2.1/cosmos-camera_latest_arm64.deb.sha256) · [全部版本与更新说明](https://github.com/yuanimperialhal/Embed_WM_deploy/releases)
+
 <!-- release-links:end -->
 
 拿到安装包后，无需解压，在文件所在目录执行：

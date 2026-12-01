@@ -4,7 +4,7 @@
 
 ## 获取安装包
 
-直接下载 [最新版 DEB](https://github.com/yuanimperialhal/Embed_WM_deploy/releases/latest/download/cosmos-camera_latest_arm64.deb) 和 [SHA256 校验文件](https://github.com/yuanimperialhal/Embed_WM_deploy/releases/latest/download/cosmos-camera_latest_arm64.deb.sha256)，或在 [GitHub Releases](https://github.com/yuanimperialhal/Embed_WM_deploy/releases) 选择指定版本。安装应用不需要克隆仓库或编译源码。
+直接下载 [v0.2.1 DEB](https://github.com/yuanimperialhal/Embed_WM_deploy/releases/download/v0.2.1/cosmos-camera_latest_arm64.deb) 和 [SHA256 校验文件](https://github.com/yuanimperialhal/Embed_WM_deploy/releases/download/v0.2.1/cosmos-camera_latest_arm64.deb.sha256)，或在 [GitHub Releases](https://github.com/yuanimperialhal/Embed_WM_deploy/releases) 选择指定版本。安装应用不需要克隆仓库或编译源码。
 
 在两份文件所在目录执行：
 

@@ -54,7 +54,7 @@ jobs:
           mkdir public-download
           cd public-download
           base="https://github.com/$GH_REPO/releases/latest/download"
-          curl -fL --retry 5 --retry-all-errors --retry-delay 2 -O "$base/cosmos-camera_latest_arm64.deb"
-          curl -fL --retry 5 --retry-all-errors --retry-delay 2 -O "$base/cosmos-camera_latest_arm64.deb.sha256"
+          curl -fL --retry 5 --retry-all-errors --retry-delay 2 -o cosmos-camera_latest_arm64.deb "$base/cosmos-camera_latest_arm64.deb?release=$RELEASE_TAG"
+          curl -fL --retry 5 --retry-all-errors --retry-delay 2 -o cosmos-camera_latest_arm64.deb.sha256 "$base/cosmos-camera_latest_arm64.deb.sha256?release=$RELEASE_TAG"
           sha256sum -c cosmos-camera_latest_arm64.deb.sha256
           cmp cosmos-camera_latest_arm64.deb ../dist/cosmos-camera_latest_arm64.deb

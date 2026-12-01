@@ -32,10 +32,14 @@ def configure(repository, root=ROOT, maintainer=None):
     source = readme.read_text()
     if source.count(START) != 1 or source.count(END) != 1:
         raise ValueError('README 下载区域标记缺失或重复。')
+    version = (root/'VERSION').read_text().strip()
+    if not re.fullmatch(r'\d+\.\d+\.\d+', version):
+        raise ValueError('VERSION 必须为 major.minor.patch。')
     url = 'https://github.com/' + repository
+    download = f'{url}/releases/download/v{version}'
     links = (f'{START}\n'
-             f'**[下载最新版 DEB（Jetson arm64）]({url}/releases/latest/download/cosmos-camera_latest_arm64.deb)**'
-             f' · [SHA256 校验文件]({url}/releases/latest/download/cosmos-camera_latest_arm64.deb.sha256)'
+             f'**[下载 v{version} DEB（Jetson arm64）]({download}/cosmos-camera_latest_arm64.deb)**'
+             f' · [SHA256 校验文件]({download}/cosmos-camera_latest_arm64.deb.sha256)'
              f' · [全部版本与更新说明]({url}/releases)\n\n'
              f'{END}')
     source = source[:source.index(START)] + links + source[source.index(END)+len(END):]
